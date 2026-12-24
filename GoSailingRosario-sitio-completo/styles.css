@@ -498,6 +498,7 @@ img.obj-top-more { object-position: center 4%; }
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense; /* las fotos chicas de abajo suben a llenar los huecos */
   gap: 10px;
 }
 .gallery-item {
@@ -509,6 +510,11 @@ img.obj-top-more { object-position: center 4%; }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-soft); }
 .gallery-item:hover img { transform: scale(1.08); }
 .gallery-item:nth-child(6n+1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1; }
+/* Con 2 y 4 columnas, una foto grande más completa justo la última fila.
+   Con 3 columnas ya cierra sola. Si se agregan o sacan fotos, revisar esto. */
+@media (max-width: 719.98px), (min-width: 1280px) {
+  .gallery-item:nth-child(28) { grid-column: span 2; grid-row: span 2; }
+}
 
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
@@ -541,7 +547,7 @@ img.obj-top-more { object-position: center 4%; }
   background: var(--white);
   box-shadow: var(--shadow-sm);
 }
-.location-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.location-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: center 88%; }
 .location-text { padding: 1.5rem; }
 .location-text h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
 .location-text p { color: var(--ink-soft); margin-bottom: 1.2rem; }
@@ -672,7 +678,7 @@ img.obj-top-more { object-position: center 4%; }
 
   .exp-card { flex: 0 0 30%; }
 
-  .hero-ctas { flex-direction: row; width: auto; }
+  .hero-ctas { flex-direction: row; width: auto; max-width: none; }
 
   .price-panel { grid-template-columns: 1fr 0.85fr; }
 }
