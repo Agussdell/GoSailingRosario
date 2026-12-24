@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gosailingrosario.com/sitemap.xml
+Sitemap: https://gosailingrosario.pages.dev/sitemap.xml
